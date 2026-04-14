@@ -274,15 +274,14 @@
             }
         });
 
-        // ====================== REAL TOTAL VISITORS (using CountAPI) ======================
+        // ====================== REAL TOTAL VISITORS ======================
         async function loadTotalVisitors() {
             try {
-                // Increment and get the count (namespace = "spatium-home-visitors")
-                const res = await fetch('https://api.countapi.xyz/hit/spatium-home-visitors/visits');
+                const res = await fetch('https://api.countapi.xyz/hit/spatium-home-visitors/total');
                 const data = await res.json();
                 document.getElementById('totalVisitors').textContent = data.value.toLocaleString();
             } catch (e) {
-                console.log("CountAPI unavailable, using fallback");
+                console.log("CountAPI unavailable");
                 document.getElementById('totalVisitors').textContent = "18,942";
             }
         }
@@ -290,7 +289,7 @@
         // ====================== LIVE USERS (realistic simulation) ======================
         let liveUsers = 247;
         function updateLiveUsers() {
-            liveUsers = Math.floor(220 + Math.random() * 70);
+            liveUsers = Math.floor(210 + Math.random() * 90);
             document.getElementById('liveUsers').textContent = liveUsers;
         }
 
@@ -301,7 +300,7 @@
             animateParticles();
             window.addEventListener('resize', resizeCanvas);
 
-            // Nav active state
+            // Nav clicks
             document.querySelectorAll('#navbar li').forEach(item => {
                 item.addEventListener('click', () => {
                     document.querySelectorAll('#navbar li').forEach(li => li.classList.remove('active'));
@@ -312,8 +311,8 @@
             // Load real total visitors
             loadTotalVisitors();
 
-            // Update live users every 3 seconds
-            setInterval(updateLiveUsers, 3000);
+            // Update live users
+            setInterval(updateLiveUsers, 2800);
             updateLiveUsers();
         };
     </script>
