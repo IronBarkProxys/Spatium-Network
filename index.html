@@ -32,7 +32,6 @@
             opacity: 0.55;
         }
 
-        /* Sidebar */
         #navbar {
             width: 75px;
             background: rgba(10,10,10,0.95);
@@ -56,7 +55,6 @@
         #navbar li:hover { background:#222; color:var(--text); }
         #navbar li.active { background:#2a2a2a; color:var(--text); }
 
-        /* Main Content */
         .container {
             flex: 1;
             display: flex;
@@ -85,7 +83,6 @@
             letter-spacing: 2px;
         }
 
-        /* Search Bar */
         .search-container {
             background: var(--surface);
             border: 1px solid var(--border);
@@ -112,7 +109,6 @@
             width: 100%;
         }
 
-        /* Shortcuts */
         .shortcuts {
             display: flex;
             gap: 16px;
@@ -140,7 +136,6 @@
         .shortcut i { font-size: 26px; margin-bottom: 12px; }
         .shortcut span { font-size: 0.78rem; color: var(--text-muted); }
 
-        /* Status Bar */
         #statusBar {
             position: absolute;
             bottom: 32px;
@@ -165,7 +160,6 @@
 <body>
     <canvas id="particles"></canvas>
 
-    <!-- Sidebar -->
     <nav id="navbar">
         <ul>
             <li class="active"><i class="fa-solid fa-house"></i></li>
@@ -181,7 +175,6 @@
         </ul>
     </nav>
 
-    <!-- Main Content -->
     <div class="container">
         <h1 class="hometitle">SPATIUM</h1>
         <p id="splash">welcome back</p>
@@ -199,7 +192,6 @@
         </div>
     </div>
 
-    <!-- Live Status -->
     <div id="statusBar">
         <div class="status-item">
             <span class="status-dot"></span>
@@ -213,7 +205,6 @@
     </div>
 
     <script>
-        // ====================== PARTICLES ======================
         const canvas = document.getElementById('particles');
         const ctx = canvas.getContext('2d');
         let particles = [];
@@ -260,7 +251,6 @@
             requestAnimationFrame(animateParticles);
         }
 
-        // ====================== SEARCH ======================
         document.getElementById('searchInput').addEventListener('keypress', function(e) {
             if (e.key === 'Enter') {
                 let query = this.value.trim();
@@ -274,7 +264,6 @@
             }
         });
 
-        // ====================== REAL TOTAL VISITORS ======================
         async function loadTotalVisitors() {
             try {
                 const res = await fetch('https://api.countapi.xyz/hit/spatium-home-visitors/total');
@@ -286,21 +275,18 @@
             }
         }
 
-        // ====================== LIVE USERS (realistic simulation) ======================
         let liveUsers = 247;
         function updateLiveUsers() {
             liveUsers = Math.floor(210 + Math.random() * 90);
             document.getElementById('liveUsers').textContent = liveUsers;
         }
 
-        // ====================== INIT ======================
         window.onload = () => {
             resizeCanvas();
             initParticles();
             animateParticles();
             window.addEventListener('resize', resizeCanvas);
 
-            // Nav clicks
             document.querySelectorAll('#navbar li').forEach(item => {
                 item.addEventListener('click', () => {
                     document.querySelectorAll('#navbar li').forEach(li => li.classList.remove('active'));
@@ -308,10 +294,8 @@
                 });
             });
 
-            // Load real total visitors
             loadTotalVisitors();
 
-            // Update live users
             setInterval(updateLiveUsers, 2800);
             updateLiveUsers();
         };
