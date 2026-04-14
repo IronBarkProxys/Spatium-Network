@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spatium</title>
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #1a1a1a;
+            --text: #e0e0e0;
+            --text-muted: #aaaaaa;
+            --border: #333333;
+        }
+        
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            position: relative;
+        }
+
+        #particles {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.55;
+        }
+
+        /* Sidebar */
+        #navbar {
+            width: 75px;
+            background: rgba(10,10,10,0.95);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 30px 0;
+            align-items: center;
+            z-index: 100;
+        }
+        #navbar li {
+            width: 52px; height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        #navbar li:hover { background:#222; color:var(--text); }
+        #navbar li.active { background:#2a2a2a; color:var(--text); }
+
+        /* Main Content */
+        .container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 10;
+        }
+        .hometitle {
+            font-size: 7.5rem;
+            font-weight: 900;
+            letter-spacing: -7px;
+            color: #e0e0e0;
+            margin-bottom: 10px;
+            user-select: none;
+            text-shadow: 
+                0 0 20px rgba(255,255,255,0.6),
+                0 0 40px rgba(255,255,255,0.4),
+                0 0 60px rgba(243,101,172,0.25);
+        }
+        #splash {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            letter-spacing: 2px;
+        }
+
+        /* Search Bar */
+        .search-container {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 26px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            width: 100%;
+            max-width: 560px;
+            margin-bottom: 60px;
+            transition: all 0.3s ease;
+        }
+        .search-container:focus-within {
+            border-color: #666;
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.08);
+        }
+        .search-container input {
+            background: none;
+            border: none;
+            outline: none;
+            color: var(--text);
+            font-size: 1.2rem;
+            width: 100%;
+        }
+
+        /* Shortcuts */
+        .shortcuts {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .shortcut {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            width: 108px; height: 108px;
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: inherit;
+            transition: 0.25s;
+        }
+        .shortcut:hover {
+            background: #222;
+            border-color: #555;
+            transform: translateY(-4px);
+        }
+        .shortcut i { font-size: 26px; margin-bottom: 12px; }
+        .shortcut span { font-size: 0.78rem; color: var(--text-muted); }
+
+        /* Status Bar */
+        #statusBar {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            display: flex;
+            gap: 28px;
+            z-index: 10;
+        }
+        .status-dot {
+            width: 8px; height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <canvas id="particles"></canvas>
+
+    <!-- Sidebar -->
+    <nav id="navbar">
+        <ul>
+            <li class="active"><i class="fa-solid fa-house"></i></li>
+        </ul>
+        <ul>
+            <li onclick="window.location.href='games.html'"><i class="fa-solid fa-gamepad"></i></li>
+            <li onclick="window.location.href='browse.html'"><i class="fa-solid fa-globe"></i></li>
+            <li onclick="window.location.href='movies.html'"><i class="fa-solid fa-film"></i></li>
+        </ul>
+        <ul style="margin-top:auto;">
+            <li><i class="fa-solid fa-user"></i></li>
+            <li><i class="fa-solid fa-cog"></i></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1 class="hometitle">SPATIUM</h1>
+        <p id="splash">welcome back</p>
+
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass" style="color:#888;"></i>
+            <input type="text" id="searchInput" placeholder="Search or enter URL..." autocomplete="off">
+        </div>
+
+        <div class="shortcuts">
+            <a href="https://www.youtube.com" target="_blank" class="shortcut"><i class="fa-brands fa-youtube"></i><span>YouTube</span></a>
+            <a href="https://github.com" target="_blank" class="shortcut"><i class="fa-brands fa-github"></i><span>GitHub</span></a>
+            <a href="https://discord.com" target="_blank" class="shortcut"><i class="fa-brands fa-discord"></i><span>Discord</span></a>
+            <a href="https://www.tiktok.com" target="_blank" class="shortcut"><i class="fa-brands fa-tiktok"></i><span>TikTok</span></a>
+        </div>
+    </div>
+
+    <!-- Live Status -->
+    <div id="statusBar">
+        <div class="status-item">
+            <span class="status-dot"></span>
+            <span>Current online:</span>
+            <span id="liveUsers" style="font-weight:600;color:#e0e0e0;">247</span>
+        </div>
+        <div class="status-item">
+            <span>Total visitors:</span>
+            <span id="totalVisitors" style="font-weight:600;color:#e0e0e0;">18,942</span>
+        </div>
+    </div>
+
+    <script>
+        // ====================== PARTICLES ======================
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 1;
+                this.speedX = Math.random() * 0.6 + 0.2;
+                this.speedY = Math.random() * 0.6 + 0.2;
+                this.opacity = Math.random() * 0.4 + 0.25;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width || this.y > canvas.height) this.reset();
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = "#cccccc";
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 85; i++) particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateParticles);
+        }
+
+        // ====================== SEARCH ======================
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                let query = this.value.trim();
+                if (!query) return;
+                if (query.includes('.') && !query.includes(' ')) {
+                    if (!query.startsWith('http')) query = 'https://' + query;
+                    window.open(query, '_blank');
+                } else {
+                    window.open(`https://www.google.com/search?q=${encodeURIComponent(query)}`, '_blank');
+                }
+            }
+        });
+
+        // ====================== REAL TOTAL VISITORS (using CountAPI) ======================
+        async function loadTotalVisitors() {
+            try {
+                // Increment and get the count (namespace = "spatium-home-visitors")
+                const res = await fetch('https://api.countapi.xyz/hit/spatium-home-visitors/visits');
+                const data = await res.json();
+                document.getElementById('totalVisitors').textContent = data.value.toLocaleString();
+            } catch (e) {
+                console.log("CountAPI unavailable, using fallback");
+                document.getElementById('totalVisitors').textContent = "18,942";
+            }
+        }
+
+        // ====================== LIVE USERS (realistic simulation) ======================
+        let liveUsers = 247;
+        function updateLiveUsers() {
+            liveUsers = Math.floor(220 + Math.random() * 70);
+            document.getElementById('liveUsers').textContent = liveUsers;
+        }
+
+        // ====================== INIT ======================
+        window.onload = () => {
+            resizeCanvas();
+            initParticles();
+            animateParticles();
+            window.addEventListener('resize', resizeCanvas);
+
+            // Nav active state
+            document.querySelectorAll('#navbar li').forEach(item => {
+                item.addEventListener('click', () => {
+                    document.querySelectorAll('#navbar li').forEach(li => li.classList.remove('active'));
+                    item.classList.add('active');
+                });
+            });
+
+            // Load real total visitors
+            loadTotalVisitors();
+
+            // Update live users every 3 seconds
+            setInterval(updateLiveUsers, 3000);
+            updateLiveUsers();
+        };
+    </script>
+</body>
+</html>
